@@ -186,8 +186,15 @@ function recommendations(t, asset) {
 function microscope(t, asset) {
   return `<section class="microscope" aria-labelledby="microscope-title">
   <div class="container microscope-grid">
-    <div class="microscope-media" data-reveal>
-      ${picture(asset, 'microscope', [480, 665], '(min-width: 900px) 40vw, 92vw', t.microscope.imageAlt, { w: 665, h: 471 })}
+    <div class="microscope-gallery" data-reveal>
+      <div class="microscope-media">
+        ${picture(asset, 'microscope', [480, 665], '(min-width: 900px) 40vw, 92vw', t.microscope.imageAlt, { w: 665, h: 471 })}
+      </div>
+      <div class="microscope-work">
+        ${t.microscope.workAlt.map((alt, i) => `<div class="microscope-media">
+        ${picture(asset, `microscope-work-${i + 1}`, [360, 560], '(min-width: 900px) 20vw, 46vw', alt, { w: 560, h: 700 })}
+      </div>`).join('\n        ')}
+      </div>
     </div>
     <div class="microscope-copy" data-reveal>
       <span class="microscope-icon">${icon('microscope')}</span>

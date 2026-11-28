@@ -52,6 +52,22 @@ for (const w of [480, 665]) {
   await base.clone().jpeg({ quality: 82, mozjpeg: true, progressive: true }).toFile(out(`microscope-${w}.jpg`));
 }
 
+// Two in-clinic treatment photos under the microscope (microscope section), cropped to 4:5.
+const work = [
+  { file: 'microscope-work-1.jpg', top: 60 },
+  { file: 'microscope-work-2.jpg', top: 260 },
+];
+for (const [i, { file, top }] of work.entries()) {
+  const { width, height } = await sharp(src(file)).metadata();
+  const cropH = Math.min(height - top, Math.round(width * 1.25));
+  for (const w of [360, 560]) {
+    const base = sharp(src(file)).extract({ left: 0, top, width, height: cropH }).resize({ width: w });
+    await base.clone().avif({ quality: 55, effort: 6 }).toFile(out(`microscope-work-${i + 1}-${w}.avif`));
+    await base.clone().webp({ quality: 78, effort: 6 }).toFile(out(`microscope-work-${i + 1}-${w}.webp`));
+    await base.clone().jpeg({ quality: 80, mozjpeg: true, progressive: true }).toFile(out(`microscope-work-${i + 1}-${w}.jpg`));
+  }
+}
+
 // Social share image (Open Graph / WhatsApp / Facebook previews), 1200x630.
 await sharp(src('adi-clinic.jpg'))
   .resize({ width: 1200, height: 630, fit: 'cover', position: 'attention' })

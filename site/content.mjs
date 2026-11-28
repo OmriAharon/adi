@@ -34,7 +34,6 @@ export const content = {
       cta: 'לתיאום ייעוץ',
       ctaSecondary: 'תחומי טיפול',
       imageAlt: 'ד״ר עדי גולדשטיין אהרון במרפאה',
-      badge: 'כלל הטיפולים מבוצעים תחת מיקרוסקופ אנדודונטי',
     },
 
     about: {
@@ -166,7 +165,6 @@ export const content = {
       cta: 'Book a consultation',
       ctaSecondary: 'Treatments',
       imageAlt: 'Dr. Adi Goldshtein Aharon at the clinic',
-      badge: 'All treatments are performed under an endodontic microscope',
     },
 
     about: {

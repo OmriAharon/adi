@@ -4,7 +4,7 @@ export const SITE_URL = 'https://adigoldshtein.com';
 export const EMAIL = 'dradigoldshtein@gmail.com';
 // Google Analytics 4 Measurement ID (looks like 'G-XXXXXXXXXX'). Leave empty to turn analytics
 // and the cookie banner off. GA only loads after a visitor accepts, and never on preview builds.
-export const GA_MEASUREMENT_ID = '';
+export const GA_MEASUREMENT_ID = 'G-8Q55DKJS4R';
 export const CONTACT_ENDPOINT = 'https://fd3kjuggg1.execute-api.eu-west-2.amazonaws.com/prod/SendEmail';
 
 export const content = {

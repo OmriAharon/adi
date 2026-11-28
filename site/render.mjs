@@ -187,13 +187,18 @@ function microscope(t, asset) {
   return `<section class="microscope" aria-labelledby="microscope-title">
   <div class="container microscope-grid">
     <div class="microscope-gallery" data-reveal>
-      <div class="microscope-media">
-        ${picture(asset, 'microscope', [480, 665], '(min-width: 900px) 40vw, 92vw', t.microscope.imageAlt, { w: 665, h: 471 })}
-      </div>
-      <div class="microscope-work">
-        ${t.microscope.workAlt.map((alt, i) => `<div class="microscope-media">
-        ${picture(asset, `microscope-work-${i + 1}`, [360, 560], '(min-width: 900px) 20vw, 46vw', alt, { w: 560, h: 700 })}
-      </div>`).join('\n        ')}
+      <div class="slider" role="group" aria-roledescription="carousel" aria-label="${esc(t.microscope.slider.label)}">
+        <div class="slider-track">
+          <div class="slide">
+            ${picture(asset, 'microscope', [480, 665], '(min-width: 900px) 40vw, 92vw', t.microscope.imageAlt, { w: 665, h: 471 })}
+          </div>
+          ${t.microscope.workAlt.map((alt, i) => `<div class="slide slide-portrait">
+            ${picture(asset, `microscope-work-${i + 1}`, [360, 560], '(min-width: 900px) 30vw, 70vw', alt, { w: 560, h: 700 })}
+          </div>`).join('\n          ')}
+        </div>
+        <button class="slider-btn slider-prev" type="button" aria-label="${esc(t.microscope.slider.prev)}">${icon('chevron')}</button>
+        <button class="slider-btn slider-next" type="button" aria-label="${esc(t.microscope.slider.next)}">${icon('chevron')}</button>
+        <div class="slider-dots">${[0, 1, 2].map((i) => `<button type="button" aria-label="${esc(t.microscope.slider.go)} ${i + 1}"></button>`).join('')}</div>
       </div>
     </div>
     <div class="microscope-copy" data-reveal>

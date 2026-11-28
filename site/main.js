@@ -7,6 +7,39 @@
     window.addEventListener('scroll', onScroll, { passive: true });
   }
 
+  // Photo slider (microscope section): native scroll-snap, plus arrows and dots.
+  var slider = document.querySelector('.slider');
+  if (slider) {
+    var track = slider.querySelector('.slider-track');
+    var slides = slider.querySelectorAll('.slide');
+    var dots = slider.querySelectorAll('.slider-dots button');
+    var prev = slider.querySelector('.slider-prev');
+    var next = slider.querySelector('.slider-next');
+    var idx = 0;
+    var mark = function (i) {
+      idx = i;
+      dots.forEach(function (d, n) { d.setAttribute('aria-current', n === i ? 'true' : 'false'); });
+      prev.disabled = i === 0;
+      next.disabled = i === slides.length - 1;
+    };
+    var go = function (i) {
+      i = Math.max(0, Math.min(slides.length - 1, i));
+      slides[i].scrollIntoView({ behavior: 'smooth', inline: 'start', block: 'nearest' });
+    };
+    prev.addEventListener('click', function () { go(idx - 1); });
+    next.addEventListener('click', function () { go(idx + 1); });
+    dots.forEach(function (d, n) { d.addEventListener('click', function () { go(n); }); });
+    if ('IntersectionObserver' in window) {
+      var sio = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (e.isIntersecting) mark(Array.prototype.indexOf.call(slides, e.target));
+        });
+      }, { root: track, threshold: 0.6 });
+      slides.forEach(function (s) { sio.observe(s); });
+    }
+    mark(0);
+  }
+
   // Gentle reveal of sections as they enter the viewport.
   var items = document.querySelectorAll('[data-reveal]');
   if ('IntersectionObserver' in window) {

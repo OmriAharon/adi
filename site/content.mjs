@@ -64,6 +64,7 @@ export const content = {
     microscope: {
       title: 'כלל הטיפולים מבוצעים תחת מיקרוסקופ אנדודונטי',
       imageAlt: 'ד״ר עדי גולדשטיין אהרון ליד המיקרוסקופ האנדודונטי במרפאה',
+      slider: { label: 'תמונות מהמרפאה', prev: 'התמונה הקודמת', next: 'התמונה הבאה', go: 'מעבר לתמונה' },
       workAlt: ['ד״ר עדי גולדשטיין אהרון מטפלת במטופל תחת המיקרוסקופ האנדודונטי', 'ד״ר עדי גולדשטיין אהרון ועמית לעבודה מטפלים במטופל תחת המיקרוסקופ האנדודונטי'],
       text: 'הגדלה ותאורה מתקדמות מאפשרות לראות ולטפל בפרטים הקטנים ביותר – בדיוק, בעדינות ותוך שימור מרבי של רקמת השן.',
     },
@@ -195,6 +196,7 @@ export const content = {
     microscope: {
       title: 'Every treatment is performed under an endodontic microscope',
       imageAlt: 'Dr. Adi Goldshtein Aharon beside the endodontic microscope at the clinic',
+      slider: { label: 'Photos from the clinic', prev: 'Previous photo', next: 'Next photo', go: 'Go to photo' },
       workAlt: ['Dr. Adi Goldshtein Aharon treating a patient under the endodontic microscope', 'Dr. Adi Goldshtein Aharon and a colleague treating a patient under the endodontic microscope'],
       text: 'Advanced magnification and illumination make it possible to see and treat the finest details: precisely, gently, and preserving as much of the tooth as possible.',
     },

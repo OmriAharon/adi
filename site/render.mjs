@@ -99,7 +99,6 @@ function hero(t, asset) {
   </div>
   <div class="container hero-grid">
     <div class="hero-copy">
-      <p class="eyebrow" data-reveal>${esc(t.hero.eyebrow)}</p>
       <h1 id="hero-title" data-reveal><span class="title-prefix">${esc(t.hero.titlePrefix)}</span> ${esc(t.hero.titleName)}</h1>
       <p class="lead" data-reveal>${esc(t.hero.lead)}</p>
       <div class="hero-actions" data-reveal>

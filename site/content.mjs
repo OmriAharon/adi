@@ -25,7 +25,6 @@ export const content = {
     skip: 'דלג לתוכן',
 
     hero: {
-      eyebrow: 'אנדודונטיה · טיפולי שורש במיקרוסקופ',
       titlePrefix: 'ד״ר',
       titleName: 'עדי גולדשטיין אהרון',
       lead: 'ד״ר עדי גולדשטיין אהרון עוסקת באנדודונטיה – טיפולי שורש, טיפולי שורש חוזרים, טיפול בטראומה דנטלית וכירורגיה אנדודונטית. כלל הטיפולים מבוצעים תחת מיקרוסקופ אנדודונטי, לדיוק מרבי ולשימור השן הטבעית.',
@@ -117,7 +116,6 @@ export const content = {
     skip: 'Skip to content',
 
     hero: {
-      eyebrow: 'Endodontics · Microscope root canal treatment',
       titlePrefix: 'Dr.',
       titleName: 'Adi Goldshtein Aharon',
       lead: 'Dr. Adi Goldshtein Aharon practices endodontics: root canal treatment, root canal retreatment, dental trauma care and endodontic surgery. All treatments are performed under an endodontic microscope, for maximum precision and preservation of the natural tooth.',

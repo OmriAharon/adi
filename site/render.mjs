@@ -1,5 +1,9 @@
+import { readFileSync } from 'node:fs';
 import { icon } from './icons.mjs';
 import { SITE_URL, EMAIL, CONTACT_ENDPOINT, content } from './content.mjs';
+
+// Pixel sizes of the recommendation scans, written by `npm run images`.
+const recSizes = JSON.parse(readFileSync(new URL('./recommendations.json', import.meta.url), 'utf8'));
 
 const esc = (s) => String(s)
   .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -73,6 +77,7 @@ function header(t) {
     <nav class="nav" aria-label="${t.lang === 'he' ? 'ניווט ראשי' : 'Main'}">
       <a href="#about">${esc(t.nav.about)}</a>
       <a href="#treatments">${esc(t.nav.treatments)}</a>
+      <a href="#recommendations">${esc(t.nav.recommendations)}</a>
     </nav>
     <div class="header-actions">
       <a class="lang-switch" href="${t.switchHref}" hreflang="${t.switchLang}" lang="${t.switchLang}">${esc(t.switchLabel)}</a>
@@ -145,6 +150,37 @@ function treatments(t) {
       </article>`).join('\n      ')}
     </div>
   </div>
+</section>`;
+}
+
+function recommendations(t, asset) {
+  const r = t.recommendations;
+  const ids = Object.keys(recSizes);
+  const items = ids.map((id, i) => {
+    const alt = `${r.itemAlt} (${i + 1}/${ids.length})`;
+    const { w, h } = recSizes[id];
+    return `<a class="rec-item" href="${asset(`img/${id}-full.jpg`)}" data-reveal>
+        ${picture(asset, id, [480, 800], '(min-width: 1080px) 360px, 46vw', alt, { w, h })}
+      </a>`;
+  });
+  return `<section class="section recommendations" id="recommendations" aria-labelledby="recommendations-title">
+  <div class="container">
+    <div class="section-head section-head--center" data-reveal>
+      <p class="eyebrow">${esc(r.eyebrow)}</p>
+      <h2 id="recommendations-title">${esc(r.title)}</h2>
+      <p class="section-intro">${esc(r.intro)}</p>
+    </div>
+    <div class="rec-grid">
+      ${items.join('\n      ')}
+    </div>
+    <p class="rec-hint">${esc(r.hint)}</p>
+  </div>
+  <dialog class="lightbox" aria-label="${esc(r.lightbox.label)}">
+    <button class="lb-btn lb-close" type="button" aria-label="${esc(r.lightbox.close)}">${icon('close')}</button>
+    <button class="lb-btn lb-nav lb-prev" type="button" aria-label="${esc(r.lightbox.prev)}">${icon('chevron')}</button>
+    <img class="lb-img" alt="">
+    <button class="lb-btn lb-nav lb-next" type="button" aria-label="${esc(r.lightbox.next)}">${icon('chevron')}</button>
+  </dialog>
 </section>`;
 }
 
@@ -235,6 +271,7 @@ ${hero(t, asset)}
 ${microscope(t, asset)}
 ${about(t)}
 ${treatments(t)}
+${recommendations(t, asset)}
 ${contact(t)}
 </main>
 ${footer(t)}

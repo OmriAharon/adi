@@ -2,7 +2,7 @@
 // originals in site/images-src. Run with `npm run images` after changing a photo.
 // The outputs are committed, so a normal `npm run build` needs no dependencies.
 import sharp from 'sharp';
-import { mkdir, writeFile } from 'node:fs/promises';
+import { mkdir, readdir, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -57,6 +57,29 @@ await sharp(src('adi-clinic.jpg'))
   .resize({ width: 1200, height: 630, fit: 'cover', position: 'attention' })
   .jpeg({ quality: 80, mozjpeg: true })
   .toFile(out('og.jpg'));
+
+// Patient recommendations: redacted, cleaned-up scans in site/images-src/recommendations
+// (names and phone numbers are already covered in the sources; never add unredacted originals).
+// Grid thumbnails at 480/800px plus one larger version for the lightbox; the pixel sizes go to
+// site/recommendations.json so the page can reserve space before the images load.
+const recDir = path.join(root, 'site/images-src/recommendations');
+const recs = (await readdir(recDir)).filter((f) => /^rec-\d+\.jpg$/.test(f))
+  .sort((a, b) => parseInt(a.slice(4), 10) - parseInt(b.slice(4), 10));
+const recSizes = {};
+for (const file of recs) {
+  const id = file.replace('.jpg', '');
+  const { width, height } = await sharp(path.join(recDir, file)).metadata();
+  recSizes[id] = { w: width, h: height };
+  for (const w of [480, 800]) {
+    const base = sharp(path.join(recDir, file)).resize({ width: w, withoutEnlargement: true });
+    await base.clone().avif({ quality: 55, effort: 6 }).toFile(out(`${id}-${w}.avif`));
+    await base.clone().webp({ quality: 78, effort: 6 }).toFile(out(`${id}-${w}.webp`));
+    await base.clone().jpeg({ quality: 80, mozjpeg: true, progressive: true }).toFile(out(`${id}-${w}.jpg`));
+  }
+  await sharp(path.join(recDir, file)).resize({ width: 1400, withoutEnlargement: true })
+    .jpeg({ quality: 82, mozjpeg: true, progressive: true }).toFile(out(`${id}-full.jpg`));
+}
+await writeFile(path.join(root, 'site/recommendations.json'), JSON.stringify(recSizes, null, 2) + '\n');
 
 // Icons: white tooth mark on navy.
 const tooth = 'M7 3c-2.2 0-4 1.8-4 4.5 0 2.2.8 3.6 1.6 5 .7 1.3 1 3 1.3 5l.4 3.2c.1.8.8 1.3 1.5 1.3.7 0 1.3-.5 1.5-1.2l1-4.3c.2-.9.9-1.5 1.7-1.5s1.5.6 1.7 1.5l1 4.3c.2.7.8 1.2 1.5 1.2.8 0 1.4-.5 1.5-1.3l.4-3.2c.3-2 .6-3.7 1.3-5 .8-1.4 1.6-2.8 1.6-5C21 4.8 19.2 3 17 3c-1.6 0-2.8.8-5 .8S8.6 3 7 3z';

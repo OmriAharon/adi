@@ -23,6 +23,41 @@
     items.forEach(function (el) { el.classList.add('is-in'); });
   }
 
+  // Patient recommendations: click a note to read it larger (links open the image without JS).
+  var dlg = document.querySelector('.lightbox');
+  var notes = Array.prototype.slice.call(document.querySelectorAll('.rec-item'));
+  if (dlg && notes.length && typeof dlg.showModal === 'function') {
+    var lbImg = dlg.querySelector('.lb-img');
+    var rtl = document.documentElement.dir === 'rtl';
+    var current = 0;
+    var show = function (i) {
+      current = (i + notes.length) % notes.length;
+      lbImg.src = notes[current].href;
+      lbImg.alt = notes[current].querySelector('img').alt;
+      new Image().src = notes[(current + 1) % notes.length].href;
+    };
+    notes.forEach(function (a, i) {
+      a.addEventListener('click', function (ev) {
+        ev.preventDefault();
+        show(i);
+        dlg.showModal();
+        document.documentElement.classList.add('has-lightbox');
+      });
+    });
+    dlg.querySelector('.lb-close').addEventListener('click', function () { dlg.close(); });
+    dlg.querySelector('.lb-prev').addEventListener('click', function () { show(current - 1); });
+    dlg.querySelector('.lb-next').addEventListener('click', function () { show(current + 1); });
+    dlg.addEventListener('click', function (ev) { if (ev.target === dlg) dlg.close(); });
+    dlg.addEventListener('close', function () {
+      document.documentElement.classList.remove('has-lightbox');
+      lbImg.removeAttribute('src');
+    });
+    dlg.addEventListener('keydown', function (ev) {
+      if (ev.key === 'ArrowRight') show(current + (rtl ? -1 : 1));
+      if (ev.key === 'ArrowLeft') show(current + (rtl ? 1 : -1));
+    });
+  }
+
   // Contact form → existing SendEmail endpoint (same JSON payload as before).
   var form = document.querySelector('.contact-form');
   if (!form) return;

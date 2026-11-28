@@ -21,7 +21,7 @@ export const content = {
     nameShort: 'ד״ר עדי גולדשטיין אהרון',
     role: 'אנדודונטיה · טיפולי שורש במיקרוסקופ',
 
-    nav: { about: 'אודות', treatments: 'תחומי טיפול', contact: 'צור קשר' },
+    nav: { about: 'אודות', treatments: 'תחומי טיפול', recommendations: 'המלצות', contact: 'צור קשר' },
     skip: 'דלג לתוכן',
 
     hero: {
@@ -65,6 +65,15 @@ export const content = {
       text: 'הגדלה ותאורה מתקדמות מאפשרות לראות ולטפל בפרטים הקטנים ביותר – בדיוק, בעדינות ותוך שימור מרבי של רקמת השן.',
     },
 
+    recommendations: {
+      eyebrow: 'המלצות',
+      title: 'מילים טובות ממטופלים',
+      intro: 'מכתבי תודה והמלצות בכתב יד שנכתבו לד״ר עדי גולדשטיין אהרון. שמות ופרטי קשר הוסתרו לשמירה על פרטיות המטופלים.',
+      itemAlt: 'המלצה בכתב יד ממטופל/ת',
+      hint: 'לחיצה על המכתב מגדילה אותו',
+      lightbox: { close: 'סגירה', prev: 'הקודם', next: 'הבא', label: 'המלצות מטופלים' },
+    },
+
     contact: {
       eyebrow: 'צור קשר',
       title: 'נשמח לעמוד לרשותך',
@@ -104,7 +113,7 @@ export const content = {
     nameShort: 'Dr. Adi Goldshtein Aharon',
     role: 'Endodontics · Microscope root canal treatment',
 
-    nav: { about: 'About', treatments: 'Treatments', contact: 'Contact' },
+    nav: { about: 'About', treatments: 'Treatments', recommendations: 'Recommendations', contact: 'Contact' },
     skip: 'Skip to content',
 
     hero: {
@@ -146,6 +155,15 @@ export const content = {
       title: 'Every treatment is performed under an endodontic microscope',
       imageAlt: 'Dr. Adi Goldshtein Aharon beside the endodontic microscope at the clinic',
       text: 'Advanced magnification and illumination make it possible to see and treat the finest details: precisely, gently, and preserving as much of the tooth as possible.',
+    },
+
+    recommendations: {
+      eyebrow: 'Recommendations',
+      title: 'Kind words from patients',
+      intro: 'Handwritten thank-you notes and recommendations written to Dr. Adi Goldshtein Aharon (in Hebrew). Names and contact details have been covered to protect patient privacy.',
+      itemAlt: 'Handwritten recommendation from a patient',
+      hint: 'Click a note to enlarge it',
+      lightbox: { close: 'Close', prev: 'Previous', next: 'Next', label: 'Patient recommendations' },
     },
 
     contact: {

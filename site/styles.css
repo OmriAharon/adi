@@ -234,6 +234,46 @@ html[lang="en"] .eyebrow { text-transform: uppercase; letter-spacing: .14em; fon
 .card h3 { margin-bottom: 10px; }
 .card p { color: var(--muted); font-size: .98rem; line-height: 1.7; }
 
+/* Patient recommendations: handwritten notes in a masonry grid, click to enlarge */
+.recommendations { background: var(--white); border-bottom: 1px solid var(--line); }
+.recommendations .section-head--center { max-width: 680px; }
+.rec-grid { column-count: 3; column-gap: 24px; }
+.rec-item {
+  display: block; break-inside: avoid; margin: 0 0 24px; cursor: zoom-in;
+  border-radius: var(--radius-sm); overflow: hidden; background: var(--white);
+  border: 1px solid var(--line); box-shadow: var(--shadow-sm);
+}
+.rec-item:hover { border-color: #c9d8ea; box-shadow: var(--shadow); }
+.rec-item img { width: 100%; height: auto; }
+.rec-hint { text-align: center; color: var(--muted); font-size: .9rem; margin-top: 8px; }
+
+.lightbox {
+  border: 0; padding: 0; margin: 0; background: transparent; overflow: hidden;
+  width: 100%; max-width: 100vw; height: 100%; max-height: 100vh; max-height: 100dvh;
+}
+.lightbox[open] { display: flex; align-items: center; justify-content: center; }
+.lightbox::backdrop { background: rgba(11, 31, 56, .88); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+.lb-img {
+  max-width: min(calc(100vw - 32px), 1000px); max-height: calc(100vh - 32px); max-height: calc(100dvh - 32px);
+  width: auto; height: auto; object-fit: contain; background: var(--white);
+  border-radius: var(--radius-sm); box-shadow: 0 30px 80px -20px rgba(0, 0, 0, .6);
+}
+.lb-btn {
+  position: absolute; display: grid; place-items: center; width: 48px; height: 48px; padding: 0;
+  border-radius: 50%; border: 1px solid rgba(255, 255, 255, .28); background: rgba(15, 42, 74, .72);
+  color: var(--white); cursor: pointer; transition: background-color .2s var(--ease);
+}
+.lb-btn:hover { background: var(--navy-700); }
+.lb-btn:focus-visible { outline-color: var(--white); }
+.lb-close { top: 16px; inset-inline-end: 16px; }
+.lb-nav { top: 50%; margin-top: -24px; }
+.lb-prev { inset-inline-start: 12px; }
+.lb-next { inset-inline-end: 12px; }
+.lb-prev .icon { transform: scaleX(-1); }
+[dir="rtl"] .lb-prev .icon { transform: none; }
+[dir="rtl"] .lb-next .icon { transform: scaleX(-1); }
+html.has-lightbox { overflow: hidden; }
+
 /* Microscope band */
 .microscope {
   position: relative; overflow: hidden; color: #d5e1ef;
@@ -323,6 +363,7 @@ html[lang="en"] .eyebrow { text-transform: uppercase; letter-spacing: .14em; fon
 @media (max-width: 1080px) {
   .cards { grid-template-columns: repeat(2, 1fr); }
   .nav { gap: 24px; }
+  .rec-grid { column-count: 2; }
 }
 @media (max-width: 900px) {
   :root { --header-h: 64px; }
@@ -343,6 +384,9 @@ html[lang="en"] .eyebrow { text-transform: uppercase; letter-spacing: .14em; fon
   .brand-mark { width: 36px; height: 36px; border-radius: 10px; }
   .header-actions .btn { display: none; }
   .hero-actions .btn { flex: 1 1 100%; }
+  .rec-grid { column-gap: 12px; }
+  .rec-item { margin-bottom: 12px; }
+  .lb-nav { top: auto; bottom: 16px; margin-top: 0; }
   .cards { grid-template-columns: 1fr; }
   .card { padding: 22px 22px 24px; display: grid; grid-template-columns: auto 1fr; column-gap: 16px; align-items: center; }
   .card-icon { width: 46px; height: 46px; border-radius: 14px; margin-bottom: 0; }

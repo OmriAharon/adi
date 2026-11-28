@@ -345,6 +345,17 @@ html.has-lightbox { overflow: hidden; }
 .footer-meta { width: 100%; padding-top: 24px; border-top: 1px solid rgba(255, 255, 255, .08); font-size: .88rem; }
 .footer-meta a { color: #d5e1ef; }
 
+/* Privacy policy page */
+.legal { padding-block: clamp(110px, 14vw, 150px) clamp(56px, 8vw, 96px); background: var(--white); }
+.legal-inner { max-width: 760px; }
+.legal h1 { font-size: clamp(2.2rem, 5vw, 3.2rem); margin-bottom: 10px; }
+.legal h2 { font-size: 1.3rem; margin: 2.2em 0 .5em; }
+.legal p { margin-bottom: 1em; line-height: 1.8; }
+.legal-updated { color: var(--muted); font-size: .92rem; }
+.legal-intro { font-size: 1.1rem; margin-top: 1.4em; }
+.legal-contact { margin: 1.6em 0 2em; }
+.consent a { color: var(--navy-700); text-underline-offset: 3px; }
+
 /* Cookie banner (only rendered when a GA Measurement ID is set) */
 .consent {
   position: fixed; inset-inline: 16px; bottom: 16px; z-index: 60; margin-inline: auto; width: min(560px, calc(100% - 32px));

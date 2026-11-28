@@ -20,7 +20,7 @@ function picture(asset, base, widths, sizes, alt, { eager = false, w, h } = {}) 
     </picture>`;
 }
 
-function head(t, { asset, css, title, description, canonical, noindex = false }) {
+function head(t, { asset, css, title, description, canonical, noindex = false, alts = null, jsonLdOn = true }) {
   const he = content.he, en = content.en;
   const bodyFont = `assistant-${t.lang === 'he' ? 'hebrew' : 'latin'}-wght-normal`;
   const headFont = `bellefair-${t.lang === 'he' ? 'hebrew' : 'latin'}-400-normal`;
@@ -43,9 +43,9 @@ function head(t, { asset, css, title, description, canonical, noindex = false })
   <title>${esc(title)}</title>
   <meta name="description" content="${esc(description)}">
   ${noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${canonical}">
-  <link rel="alternate" hreflang="he" href="${abs(he.path)}">
-  <link rel="alternate" hreflang="en" href="${abs(en.path)}">
-  <link rel="alternate" hreflang="x-default" href="${abs(he.path)}">`}
+  <link rel="alternate" hreflang="he" href="${abs(alts ? alts.he : he.path)}">
+  <link rel="alternate" hreflang="en" href="${abs(alts ? alts.en : en.path)}">
+  <link rel="alternate" hreflang="x-default" href="${abs(alts ? alts.he : he.path)}">`}
   <meta name="theme-color" content="#0f2a4a">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="${esc(t.name)}">
@@ -63,11 +63,11 @@ function head(t, { asset, css, title, description, canonical, noindex = false })
   <link rel="preload" href="${asset(`fonts/${bodyFont}.woff2`)}" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="${asset(`fonts/${headFont}.woff2`)}" as="font" type="font/woff2" crossorigin>
   <style>${css}</style>
-  ${noindex ? '' : `<script type="application/ld+json">${JSON.stringify(jsonLd)}</script>`}
+  ${noindex || !jsonLdOn ? '' : `<script type="application/ld+json">${JSON.stringify(jsonLd)}</script>`}
 </head>`;
 }
 
-function header(t) {
+function header(t, { base = '', switchHref = t.switchHref } = {}) {
   return `<header class="site-header" id="top">
   <div class="container header-inner">
     <a class="brand" href="${t.path}" aria-label="${esc(t.name)}">
@@ -75,13 +75,13 @@ function header(t) {
       <span class="brand-text">${esc(t.nameShort)}</span>
     </a>
     <nav class="nav" aria-label="${t.lang === 'he' ? 'ניווט ראשי' : 'Main'}">
-      <a href="#about">${esc(t.nav.about)}</a>
-      <a href="#treatments">${esc(t.nav.treatments)}</a>
-      <a href="#recommendations">${esc(t.nav.recommendations)}</a>
+      <a href="${base}#about">${esc(t.nav.about)}</a>
+      <a href="${base}#treatments">${esc(t.nav.treatments)}</a>
+      <a href="${base}#recommendations">${esc(t.nav.recommendations)}</a>
     </nav>
     <div class="header-actions">
-      <a class="lang-switch" href="${t.switchHref}" hreflang="${t.switchLang}" lang="${t.switchLang}">${esc(t.switchLabel)}</a>
-      <a class="btn btn-primary btn-sm" href="#contact">${esc(t.nav.contact)}</a>
+      <a class="lang-switch" href="${switchHref}" hreflang="${t.switchLang}" lang="${t.switchLang}">${esc(t.switchLabel)}</a>
+      <a class="btn btn-primary btn-sm" href="${base}#contact">${esc(t.nav.contact)}</a>
     </div>
   </div>
 </header>`;
@@ -247,7 +247,7 @@ function consentBanner(t, analytics) {
   if (!analytics) return '';
   const c = t.consent;
   return `<div class="consent" role="dialog" aria-label="${esc(c.manage)}" data-ga-id="${esc(analytics.id)}"${analytics.preview ? ' data-preview' : ''} hidden>
-  <p>${esc(c.text)}</p>
+  <p>${esc(c.text)} <a href="${t.privacy.path}">${esc(c.more)}</a></p>
   <div class="consent-actions">
     <button class="btn btn-primary btn-sm" type="button" data-consent="granted">${esc(c.accept)}</button>
     <button class="btn btn-ghost btn-sm" type="button" data-consent="denied">${esc(c.decline)}</button>
@@ -255,7 +255,7 @@ function consentBanner(t, analytics) {
 </div>`;
 }
 
-function footer(t, analytics) {
+function footer(t, analytics, switchHref = t.switchHref) {
   const year = new Date().getFullYear();
   return `<footer class="site-footer">
   <div class="container footer-inner">
@@ -264,7 +264,7 @@ function footer(t, analytics) {
       <span class="brand-text">${esc(t.name)}</span>
     </a>
     <a class="footer-email" href="mailto:${EMAIL}" dir="ltr">${EMAIL}</a>
-    <p class="footer-meta">© ${year} ${esc(t.name)}. ${esc(t.footer.rights)} · <a href="${t.switchHref}" hreflang="${t.switchLang}" lang="${t.switchLang}">${esc(t.switchLabel)}</a>${analytics ? ` · <button class="link-btn" type="button" data-consent-open>${esc(t.consent.manage)}</button>` : ''}</p>
+    <p class="footer-meta">© ${year} ${esc(t.name)}. ${esc(t.footer.rights)} · <a href="${t.privacy.path}">${esc(t.footer.privacy)}</a> · <a href="${switchHref}" hreflang="${t.switchLang}" lang="${t.switchLang}">${esc(t.switchLabel)}</a>${analytics ? ` · <button class="link-btn" type="button" data-consent-open>${esc(t.consent.manage)}</button>` : ''}</p>
   </div>
 </footer>`;
 }
@@ -286,6 +286,35 @@ ${recommendations(t, asset)}
 ${contact(t)}
 </main>
 ${footer(t, analytics)}
+${consentBanner(t, analytics)}
+<script>${js}</script>
+</body>
+</html>
+`;
+}
+
+export function renderPrivacy(t, { asset, css, js, analytics = null }) {
+  const p = t.privacy;
+  const alts = { he: content.he.privacy.path, en: content.en.privacy.path };
+  const sections = p.sections.map((s) => `<h2>${esc(s.h)}</h2>\n    ${s.p.map((x) => `<p>${esc(x)}</p>`).join('\n    ')}`).join('\n    ');
+  return `<!doctype html>
+<html lang="${t.lang}" dir="${t.dir}">
+${head(t, { asset, css, title: `${p.title} | ${t.name}`, description: p.intro, canonical: abs(p.path), alts, jsonLdOn: false })}
+<body>
+<script>document.documentElement.classList.add('js')</script>
+<a class="skip-link" href="#main">${esc(t.skip)}</a>
+${header(t, { base: t.path, switchHref: p.switchPath })}
+<main id="main" class="legal">
+  <div class="container legal-inner">
+    <h1>${esc(p.title)}</h1>
+    <p class="legal-updated">${esc(p.updated)}</p>
+    <p class="legal-intro">${esc(p.intro)}</p>
+    ${sections}
+    <p class="legal-contact"><a href="mailto:${EMAIL}" dir="ltr">${EMAIL}</a></p>
+    <a class="btn btn-ghost" href="${t.path}">${esc(p.back)}</a>
+  </div>
+</main>
+${footer(t, analytics, p.switchPath)}
 ${consentBanner(t, analytics)}
 <script>${js}</script>
 </body>

@@ -100,9 +100,41 @@ export const content = {
       accept: 'אישור',
       decline: 'לא תודה',
       manage: 'העדפות עוגיות',
+      more: 'למידע נוסף',
     },
 
-    footer: { rights: 'כל הזכויות שמורות.' },
+    footer: { rights: 'כל הזכויות שמורות.', privacy: 'מדיניות פרטיות' },
+
+    privacy: {
+      path: '/privacy',
+      switchPath: '/privacy/en',
+      title: 'מדיניות פרטיות',
+      updated: 'עודכן לאחרונה: 28 בנובמבר 2026',
+      intro: 'אתר זה מופעל על ידי ד״ר עדי גולדשטיין אהרון. כאן מפורט איזה מידע נאסף באתר, למה, ואיך אפשר לפנות אלינו בנושא.',
+      back: 'חזרה לאתר',
+      sections: [
+        { h: 'טופס יצירת הקשר', p: [
+          'כשממלאים את טופס יצירת הקשר אנו מקבלים את הפרטים שהוזנו בו: שם, טלפון, אימייל ותוכן ההודעה. הפרטים נשלחים בדוא״ל אל המרפאה, באמצעות שירות ענן (Amazon Web Services), ומשמשים אך ורק כדי לחזור אליכם ולענות על פנייתכם. הם אינם נמכרים ואינם מועברים לצד שלישי לצורכי שיווק.',
+          'מומלץ לא לכלול בטופס מידע רפואי מפורט. את הפרטים הרפואיים נברר בשיחה או בפגישה.',
+        ] },
+        { h: 'סטטיסטיקות שימוש (Google Analytics)', p: [
+          'באישורכם בלבד, האתר משתמש ב־Google Analytics 4 כדי להבין כמה גולשים מבקרים באתר, אילו עמודים הם צופים בהם ובאיזה סוג מכשיר. השירות משתמש בעוגיות ומעביר נתוני שימוש לחברת Google, שמעבדת אותם בהתאם למדיניות הפרטיות שלה. אנו לא מפעילים תכונות פרסום או התאמה אישית של Google ולא מנסים לזהות גולשים בודדים.',
+          'ללא אישורכם לא נטען Google Analytics ולא נשלח מידע אל Google. אפשר לשנות את הבחירה בכל עת דרך הקישור "העדפות עוגיות" בתחתית כל עמוד.',
+        ] },
+        { h: 'אחסון האתר', p: [
+          'האתר מתארח בשירות Firebase Hosting של Google. כמו בכל אתר, שרת האירוח עשוי לתעד נתונים טכניים סטנדרטיים, כגון כתובת IP וסוג הדפדפן, לצורכי אבטחה ותפעול.',
+        ] },
+        { h: 'המלצות מטופלים', p: [
+          'המכתבים המוצגים באתר מפורסמים לאחר הסתרת שמות ופרטי קשר.',
+        ] },
+        { h: 'הזכויות שלכם', p: [
+          'אתם רשאים לבקש לעיין במידע שנשמר עליכם, לתקן אותו או למחוק אותו, בהתאם לדין החל, ובכלל זה חוק הגנת הפרטיות, התשמ״א–1981. לבקשות כאלה ולכל שאלה בנושא פרטיות אפשר לפנות אלינו בדוא״ל.',
+        ] },
+        { h: 'שינויים במדיניות', p: [
+          'ייתכנו עדכונים במדיניות זו. הגרסה העדכנית תפורסם תמיד בעמוד זה.',
+        ] },
+      ],
+    },
     notFound: { title: 'הדף לא נמצא', text: 'ייתכן שהקישור שגוי או שהדף הועבר.', back: 'לדף הבית' },
   },
 
@@ -198,9 +230,41 @@ export const content = {
       accept: 'Accept',
       decline: 'No thanks',
       manage: 'Cookie preferences',
+      more: 'Learn more',
     },
 
-    footer: { rights: 'All rights reserved.' },
+    footer: { rights: 'All rights reserved.', privacy: 'Privacy policy' },
+
+    privacy: {
+      path: '/privacy/en',
+      switchPath: '/privacy',
+      title: 'Privacy policy',
+      updated: 'Last updated: 28 November 2026',
+      intro: 'This website is operated by Dr. Adi Goldshtein Aharon. This page explains what information the site collects, why, and how to contact us about it.',
+      back: 'Back to the site',
+      sections: [
+        { h: 'Contact form', p: [
+          'When you use the contact form we receive what you enter: your name, phone number, email and message. The details are emailed to the clinic through a cloud service (Amazon Web Services) and are used only to get back to you and answer your enquiry. They are not sold and are not shared with third parties for marketing.',
+          'Please do not include detailed medical information in the form. We will go over medical details with you by phone or in person.',
+        ] },
+        { h: 'Usage statistics (Google Analytics)', p: [
+          'Only if you accept, the site uses Google Analytics 4 to understand how many people visit, which pages they view and what type of device they use. The service uses cookies and sends usage data to Google, which processes it under its own privacy policy. We do not enable Google advertising or personalization features and we do not try to identify individual visitors.',
+          'If you do not accept, Google Analytics is not loaded and no data is sent to Google. You can change your choice at any time with the "Cookie preferences" link at the bottom of every page.',
+        ] },
+        { h: 'Website hosting', p: [
+          'The site is hosted on Google Firebase Hosting. As with any website, the hosting server may record standard technical data, such as your IP address and browser type, for security and operation.',
+        ] },
+        { h: 'Patient recommendations', p: [
+          'The letters shown on the site are published with names and contact details covered.',
+        ] },
+        { h: 'Your rights', p: [
+          'You may ask to see the information held about you, to correct it or to have it deleted, as provided by applicable law, including Israel\'s Privacy Protection Law, 5741-1981. For such requests, or any privacy question, please email us.',
+        ] },
+        { h: 'Changes to this policy', p: [
+          'This policy may be updated. The current version is always published on this page.',
+        ] },
+      ],
+    },
     notFound: { title: 'Page not found', text: 'The link may be wrong, or the page has moved.', back: 'Back to home' },
   },
 };

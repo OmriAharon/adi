@@ -7,7 +7,7 @@ import { cp, mkdir, readdir, readFile, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { content, SITE_URL, GA_MEASUREMENT_ID } from '../site/content.mjs';
-import { renderPage, render404 } from '../site/render.mjs';
+import { renderPage, renderPrivacy, render404 } from '../site/render.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const site = path.join(root, 'site');
@@ -56,6 +56,9 @@ const noindex = (html) => PREVIEW ? html.replace('<meta charset="utf-8">', '<met
 const analytics = GA_MEASUREMENT_ID ? { id: GA_MEASUREMENT_ID, preview: PREVIEW } : null;  // previews show the banner but never load GA
 await writeFile(path.join(dist, 'index.html'), noindex(renderPage(content.he, { asset, css, js, analytics })));
 await writeFile(path.join(dist, 'en.html'), noindex(renderPage(content.en, { asset, css, js, analytics })));
+await mkdir(path.join(dist, 'privacy'), { recursive: true });
+await writeFile(path.join(dist, 'privacy.html'), noindex(renderPrivacy(content.he, { asset, css, js, analytics })));
+await writeFile(path.join(dist, 'privacy', 'en.html'), noindex(renderPrivacy(content.en, { asset, css, js, analytics })));
 await writeFile(path.join(dist, '404.html'), render404({ asset, css }));
 
 // 4. Static files (Google Search Console verification etc.)
@@ -64,18 +67,20 @@ await cp(path.join(site, 'static'), dist, { recursive: true });
 // 5. SEO files
 const today = new Date().toISOString().slice(0, 10);
 const urls = [content.he, content.en].map((t) => `${SITE_URL}${t.path === '/' ? '/' : t.path}`);
+const privacyUrls = [content.he, content.en].map((t) => `${SITE_URL}${t.privacy.path}`);
+const urlEntry = (loc, [he, en]) => `  <url>
+    <loc>${loc}</loc>
+    <lastmod>${today}</lastmod>
+    <xhtml:link rel="alternate" hreflang="he" href="${he}"/>
+    <xhtml:link rel="alternate" hreflang="en" href="${en}"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="${he}"/>
+  </url>`;
 await writeFile(path.join(dist, 'robots.txt'), PREVIEW
   ? 'User-agent: *\nDisallow: /\n'
   : `User-agent: *\nAllow: /\n\nSitemap: ${SITE_URL}/sitemap.xml\n`);
 await writeFile(path.join(dist, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
-${urls.map((u) => `  <url>
-    <loc>${u}</loc>
-    <lastmod>${today}</lastmod>
-    <xhtml:link rel="alternate" hreflang="he" href="${urls[0]}"/>
-    <xhtml:link rel="alternate" hreflang="en" href="${urls[1]}"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="${urls[0]}"/>
-  </url>`).join('\n')}
+${[...urls.map((u) => urlEntry(u, urls)), ...privacyUrls.map((u) => urlEntry(u, privacyUrls))].join('\n')}
 </urlset>
 `);
 

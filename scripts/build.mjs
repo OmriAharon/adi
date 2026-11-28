@@ -6,7 +6,7 @@ import { createHash } from 'node:crypto';
 import { cp, mkdir, readdir, readFile, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { content, SITE_URL } from '../site/content.mjs';
+import { content, SITE_URL, GA_MEASUREMENT_ID } from '../site/content.mjs';
 import { renderPage, render404 } from '../site/render.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -53,8 +53,9 @@ const js = (await readFile(path.join(site, 'main.js'), 'utf8'))
 // 3. Pages
 const PREVIEW = Boolean(process.env.PREVIEW);
 const noindex = (html) => PREVIEW ? html.replace('<meta charset="utf-8">', '<meta charset="utf-8">\n  <meta name="robots" content="noindex, nofollow">') : html;
-await writeFile(path.join(dist, 'index.html'), noindex(renderPage(content.he, { asset, css, js })));
-await writeFile(path.join(dist, 'en.html'), noindex(renderPage(content.en, { asset, css, js })));
+const analytics = GA_MEASUREMENT_ID ? { id: GA_MEASUREMENT_ID, preview: PREVIEW } : null;  // previews show the banner but never load GA
+await writeFile(path.join(dist, 'index.html'), noindex(renderPage(content.he, { asset, css, js, analytics })));
+await writeFile(path.join(dist, 'en.html'), noindex(renderPage(content.en, { asset, css, js, analytics })));
 await writeFile(path.join(dist, '404.html'), render404({ asset, css }));
 
 // 4. Static files (Google Search Console verification etc.)

@@ -2,6 +2,9 @@
 
 export const SITE_URL = 'https://adigoldshtein.com';
 export const EMAIL = 'dradigoldshtein@gmail.com';
+// Google Analytics 4 Measurement ID (looks like 'G-XXXXXXXXXX'). Leave empty to turn analytics
+// and the cookie banner off. GA only loads after a visitor accepts, and never on preview builds.
+export const GA_MEASUREMENT_ID = '';
 export const CONTACT_ENDPOINT = 'https://fd3kjuggg1.execute-api.eu-west-2.amazonaws.com/prod/SendEmail';
 
 export const content = {
@@ -90,6 +93,13 @@ export const content = {
         required: 'נא למלא טלפון או אימייל.',
         invalidEmail: 'כתובת האימייל אינה תקינה.',
       },
+    },
+
+    consent: {
+      text: 'אנו משתמשים ב־Google Analytics (עוגיות סטטיסטיקה) כדי להבין איך גולשים משתמשים באתר.',
+      accept: 'אישור',
+      decline: 'לא תודה',
+      manage: 'העדפות עוגיות',
     },
 
     footer: { rights: 'כל הזכויות שמורות.' },
@@ -181,6 +191,13 @@ export const content = {
         required: 'Please enter a phone number or an email.',
         invalidEmail: 'Please check the email address.',
       },
+    },
+
+    consent: {
+      text: 'We use Google Analytics (statistics cookies) to understand how the site is used.',
+      accept: 'Accept',
+      decline: 'No thanks',
+      manage: 'Cookie preferences',
     },
 
     footer: { rights: 'All rights reserved.' },

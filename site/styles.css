@@ -345,6 +345,20 @@ html.has-lightbox { overflow: hidden; }
 .footer-meta { width: 100%; padding-top: 24px; border-top: 1px solid rgba(255, 255, 255, .08); font-size: .88rem; }
 .footer-meta a { color: #d5e1ef; }
 
+/* Cookie banner (only rendered when a GA Measurement ID is set) */
+.consent {
+  position: fixed; inset-inline: 16px; bottom: 16px; z-index: 60; margin-inline: auto; width: min(560px, calc(100% - 32px));
+  display: flex; align-items: center; justify-content: space-between; gap: 12px 20px; flex-wrap: wrap;
+  padding: 14px 18px; background: var(--white); border: 1px solid var(--line); border-radius: var(--radius);
+  box-shadow: var(--shadow); font-size: .9rem; line-height: 1.5; color: var(--text);
+}
+.consent[hidden] { display: none; }
+.consent p { flex: 1 1 260px; }
+.consent-actions { display: flex; gap: 8px; }
+.consent .btn-sm { min-height: 38px; padding: 0 16px; font-size: .88rem; }
+.link-btn { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+.link-btn:hover { color: var(--white); }
+
 /* 404 */
 .not-found { min-height: 100vh; display: grid; place-content: center; justify-items: center; gap: 18px; text-align: center; padding: 40px 24px; background: var(--blue-50); }
 .brand-mark--lg { width: 64px; height: 64px; border-radius: 18px; }

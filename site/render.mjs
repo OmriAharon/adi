@@ -243,7 +243,19 @@ function contact(t) {
 </section>`;
 }
 
-function footer(t) {
+function consentBanner(t, analytics) {
+  if (!analytics) return '';
+  const c = t.consent;
+  return `<div class="consent" role="dialog" aria-label="${esc(c.manage)}" data-ga-id="${esc(analytics.id)}"${analytics.preview ? ' data-preview' : ''} hidden>
+  <p>${esc(c.text)}</p>
+  <div class="consent-actions">
+    <button class="btn btn-primary btn-sm" type="button" data-consent="granted">${esc(c.accept)}</button>
+    <button class="btn btn-ghost btn-sm" type="button" data-consent="denied">${esc(c.decline)}</button>
+  </div>
+</div>`;
+}
+
+function footer(t, analytics) {
   const year = new Date().getFullYear();
   return `<footer class="site-footer">
   <div class="container footer-inner">
@@ -252,12 +264,12 @@ function footer(t) {
       <span class="brand-text">${esc(t.name)}</span>
     </a>
     <a class="footer-email" href="mailto:${EMAIL}" dir="ltr">${EMAIL}</a>
-    <p class="footer-meta">© ${year} ${esc(t.name)}. ${esc(t.footer.rights)} · <a href="${t.switchHref}" hreflang="${t.switchLang}" lang="${t.switchLang}">${esc(t.switchLabel)}</a></p>
+    <p class="footer-meta">© ${year} ${esc(t.name)}. ${esc(t.footer.rights)} · <a href="${t.switchHref}" hreflang="${t.switchLang}" lang="${t.switchLang}">${esc(t.switchLabel)}</a>${analytics ? ` · <button class="link-btn" type="button" data-consent-open>${esc(t.consent.manage)}</button>` : ''}</p>
   </div>
 </footer>`;
 }
 
-export function renderPage(t, { asset, css, js }) {
+export function renderPage(t, { asset, css, js, analytics = null }) {
   return `<!doctype html>
 <html lang="${t.lang}" dir="${t.dir}">
 ${head(t, { asset, css, title: t.title, description: t.description, canonical: abs(t.path) })}
@@ -273,7 +285,8 @@ ${treatments(t)}
 ${recommendations(t, asset)}
 ${contact(t)}
 </main>
-${footer(t)}
+${footer(t, analytics)}
+${consentBanner(t, analytics)}
 <script>${js}</script>
 </body>
 </html>

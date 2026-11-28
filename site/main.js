@@ -58,6 +58,37 @@
     });
   }
 
+  // Analytics: Google Analytics 4 loads only after the visitor accepts (choice kept in localStorage).
+  var banner = document.querySelector('.consent');
+  if (banner) {
+    var gaId = banner.getAttribute('data-ga-id');
+    var isPreview = banner.hasAttribute('data-preview');
+    var readChoice = function () { try { return localStorage.getItem('ga-consent'); } catch (e) { return null; } };
+    var saveChoice = function (v) { try { if (v) localStorage.setItem('ga-consent', v); else localStorage.removeItem('ga-consent'); } catch (e) {} };
+    var loadGA = function () {
+      if (isPreview || window.gtag) return;
+      window['ga-disable-' + gaId] = false;
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function () { window.dataLayer.push(arguments); };
+      window.gtag('js', new Date());
+      window.gtag('config', gaId, { allow_google_signals: false, allow_ad_personalization_signals: false });
+      var s = document.createElement('script');
+      s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(gaId);
+      document.head.appendChild(s);
+    };
+    var choice = readChoice();
+    if (choice === 'granted') loadGA(); else if (!choice) banner.hidden = false;
+    banner.querySelector('[data-consent="granted"]').addEventListener('click', function () {
+      saveChoice('granted'); banner.hidden = true; loadGA();
+    });
+    banner.querySelector('[data-consent="denied"]').addEventListener('click', function () {
+      saveChoice('denied'); banner.hidden = true; window['ga-disable-' + gaId] = true;
+    });
+    var manage = document.querySelector('[data-consent-open]');
+    if (manage) manage.addEventListener('click', function () { saveChoice(null); banner.hidden = false; });
+  }
+
   // Contact form → existing SendEmail endpoint (same JSON payload as before).
   var form = document.querySelector('.contact-form');
   if (!form) return;

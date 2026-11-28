@@ -19,11 +19,9 @@
     var mark = function (i) {
       idx = i;
       dots.forEach(function (d, n) { d.setAttribute('aria-current', n === i ? 'true' : 'false'); });
-      prev.disabled = i === 0;
-      next.disabled = i === slides.length - 1;
     };
     var go = function (i) {
-      i = Math.max(0, Math.min(slides.length - 1, i));
+      i = (i + slides.length) % slides.length;
       slides[i].scrollIntoView({ behavior: 'smooth', inline: 'start', block: 'nearest' });
     };
     prev.addEventListener('click', function () { go(idx - 1); });

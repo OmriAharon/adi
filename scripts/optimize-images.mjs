@@ -60,7 +60,7 @@ const work = [
 for (const [i, { file, top }] of work.entries()) {
   const { width, height } = await sharp(src(file)).metadata();
   const cropH = Math.min(height - top, Math.round(width * 1.25));
-  for (const w of [360, 560]) {
+  for (const w of [560, 800]) {
     const base = sharp(src(file)).extract({ left: 0, top, width, height: cropH }).resize({ width: w });
     await base.clone().avif({ quality: 55, effort: 6 }).toFile(out(`microscope-work-${i + 1}-${w}.avif`));
     await base.clone().webp({ quality: 78, effort: 6 }).toFile(out(`microscope-work-${i + 1}-${w}.webp`));

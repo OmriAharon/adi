@@ -286,21 +286,19 @@ html.has-lightbox { overflow: hidden; }
     linear-gradient(160deg, var(--navy-800), var(--navy-900));
 }
 .microscope-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(40px, 7vw, 96px); align-items: center; }
-.slider { position: relative; border-radius: var(--radius-lg); overflow: hidden; box-shadow: 0 40px 90px -30px rgba(0, 0, 0, .6); aspect-ratio: 665 / 471; background: var(--navy-900); }
+.slider { position: relative; border-radius: var(--radius-lg); overflow: hidden; box-shadow: 0 40px 90px -30px rgba(0, 0, 0, .6); aspect-ratio: 1 / 1; background: var(--navy-900); }
 .slider-track { display: flex; height: 100%; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
 .slider-track::-webkit-scrollbar { display: none; }
-.slide { flex: 0 0 100%; height: 100%; scroll-snap-align: start; display: grid; place-items: center; }
+.slide { flex: 0 0 100%; height: 100%; scroll-snap-align: start; }
 .slide picture { display: contents; }
-.slide img { width: 100%; height: 100%; object-fit: cover; }
-.slide-portrait { display: flex; justify-content: center; }
-.slide-portrait img { width: auto; height: 100%; max-width: 100%; object-fit: contain; }
+.slide img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.slide-adi img { object-position: 62% 50%; }
 .slider-btn {
   position: absolute; top: 50%; margin-top: -22px; width: 44px; height: 44px; display: grid; place-items: center;
   border: 0; border-radius: 50%; background: rgba(11, 31, 56, .72); color: var(--white); cursor: pointer;
 }
 .slider-btn:hover { background: var(--navy-700); }
 .slider-btn:focus-visible { outline: 2px solid var(--white); outline-offset: 2px; }
-.slider-btn[disabled] { opacity: .35; cursor: default; }
 .slider-prev { inset-inline-start: 12px; }
 .slider-next { inset-inline-end: 12px; }
 .slider-prev .icon { transform: scaleX(-1); }
